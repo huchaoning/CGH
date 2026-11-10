@@ -31,6 +31,7 @@
     },
     "nsis": {
         "oneClick": false,
+        "installerSidebar": "installer/win.bmp",
         "allowToChangeInstallationDirectory": true,
         "createDesktopShortcut": true,
         "createStartMenuShortcut": true,
@@ -39,6 +40,9 @@
         "installerLanguages": [
             "en_US"
         ]
+    },
+    "dmg": {
+        "background": "installer/macos.png"
     },
     "mac": {
         "target": [

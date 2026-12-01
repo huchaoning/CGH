@@ -1,57 +1,136 @@
-# Usage
+# Python guide
 
-This guide covers the key features of the SpadeCGH toolkit, showcasing how to combine optical modes, accelerate computations, and use different execution backends.
+Use the Python package to generate holograms in a script or notebook.
+The examples use the default Arrizón encoding.
 
+## Install
 
-## Mode superposition (Plus-and-Minus mode)
+```sh
+python -m pip install spadecgh
+```
 
-One of the key features of SpadeCGH is the ability to combine multiple modes using standard mathematical operators (`+`, `-`).
-The toolkit will automatically flattens the mode tree and normalizes the resulting wave function.
+## Make a hologram
 
-Here is how you can generate a superposition mode, we call Plus-and-Minus (PM) mode, of two Hermite-Gaussian (HG) modes :
+This makes an HG(1, 0) hologram on the default 1920 × 1080 grid, with 8 μm pixels, sigma = 100 μm, and carrier (500, 0).
 
 ```python
-from spadecgh import *
+from spadecgh import CGH, HG
 
 cgh = CGH(sigma=100)
+cgh.add_modes(HG(1, 0), nx_list=500, ny_list=0)
+cgh.cal(algorithm="arrizon")
+cgh.show()
+```
 
-# Using '+' operator like a mathematical formula
-pm_mode = HG(0, 0) + HG(1, 0)
+`CGH` holds the settings and mode list.
+`cal()` calculates the hologram and stores it.
+`show()` opens the calculated image in the system viewer.
 
-# Add the PM mode to the CGH instance
-cgh.add_modes(pm_mode, nx_list=500, ny_list=0)
+Here is a 192 × 192 pixel center crop of the result.
 
+![Center crop of the HG(1, 0) hologram.](img/examples/hg-1-0-detail.webp)
+
+## Read the result
+
+```python
+pixels = cgh.result()
+print(pixels.shape)  # (1080, 1920)
+print(pixels.dtype)  # uint8
+```
+
+`result()` returns the stored array.
+Call `cal()` again after changing modes or settings.
+
+## Save the result
+
+`show()` opens the image without writing a file.
+To write an image, use `save()`:
+
+```python
+cgh.save("hg_1_0.bmp")
+```
+
+If the file already exists, choose a new name or pass `override=True`.
+`show()` needs a desktop image viewer; use `save()` on a headless machine.
+
+## Set up your SLM
+
+Define an `SLM` subclass with the device pixel size and resolution, and pass the class to `CGH`:
+
+```python
+from spadecgh import CGH, LG, SLM
+
+class MySLM(SLM):
+    pixel_size = 10
+    resolution = (1024, 768)
+
+cgh = CGH(sigma=100, slm_cls=MySLM)
+cgh.add_modes(LG(1, 0), nx_list=500, ny_list=0)
 cgh.cal()
 cgh.show()
 ```
 
-### Examples 
+These values are examples; use your device's specifications.
+Use a positive pixel size and positive whole numbers for the resolution.
+The grid is built when the class is defined; define a new class to change it.
 
-Suppose that you want to decompose the optical field into two HG modes, you can add multiple modes into `CGH` instance:
+Here is a center crop of the LG(1, 0) hologram.
+
+![Center crop of the LG(1, 0) hologram.](img/examples/lg-1-0-detail.webp)
+
+## Modes and shifts
+
+`HG(n, m, x_shift=0, y_shift=0)` and `LG(l, p, x_shift=0, y_shift=0)`.
+HG indices and the LG radial index are nonnegative integers.
+The LG azimuthal index can be negative.
+Shifts are in micrometers; a positive X shift moves the mode left, and a positive Y shift moves it down.
+
+## Add several modes
+
+Each `add_modes()` call appends to the mode list.
+Give each mode its own carrier:
 
 ```python
-from spadecgh import *
-
 cgh = CGH(sigma=100)
-
-# Add HG mode twice
 cgh.add_modes(HG(0, 0), nx_list=500, ny_list=50)
 cgh.add_modes(HG(0, 1), nx_list=500, ny_list=-50)
-```
-
-Or you can call `add_modes` one time:
-
-```python
-cgh.add_modes([HG(0, 0), HG(0, 1)], nx_list=[500, 500], ny_list=[50, -50])
-```
-
-After that, call
-
-```python
 cgh.cal()
 cgh.show()
 ```
 
----
+All three lists must have the same length when they are passed in one call.
 
+## Superposition modes (PM)
 
+Use `+` and `-` to combine modes under one carrier:
+
+```python
+cgh = CGH(sigma=100)
+cgh.add_modes(HG(0, 0) - HG(1, 0), nx_list=500, ny_list=0)
+cgh.cal()
+cgh.show()
+```
+
+The field is `(HG(0, 0) - HG(1, 0)) / sqrt(2)`.
+
+Here is a center crop of the result.
+
+![Center crop of the HG(0, 0) minus HG(1, 0) hologram.](img/examples/pm-minus-detail.webp)
+
+## Use the C++ backend
+
+Python is the default backend.
+The PyPI package includes a precompiled C++ library for Linux, macOS, and Windows, so no extra build step is needed.
+To use the native library:
+
+```python
+cgh.cal(backend="cpp", algorithm="arrizon")
+```
+
+If you see `C++ engine is not available`, use `backend="python"` instead, or reinstall the package from PyPI:
+
+```sh
+python -m pip install --force-reinstall spadecgh
+```
+
+If the problem persists after reinstalling, please open an issue in [GitHub Issues](https://github.com/huchaoning/spadecgh/issues) and include your operating system and installation details.

@@ -19,7 +19,9 @@ plugins:
 
 nav:
   - Home: "index.md"
-  - Usage: "usage.md"
+  - App guide: "app-guide.md"
+  - Python guide: "usage.md"
+  - "Appendix: How it works": "appendix.md"
 
 
 markdown_extensions:
@@ -28,7 +30,10 @@ markdown_extensions:
       generic: true
 
 
+extra_css:
+  - css/extra.css
+
+
 extra_javascript:
   - mathjax-config.js
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js
-

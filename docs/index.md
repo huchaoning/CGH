@@ -1,47 +1,60 @@
-# Documentation of SpadeCGH [Quantum@HDU]
+# SpadeCGH
 
-**Computer-generated hologram toolkit by Quantum Metrology Laboratory, Hangzhou Dianzi University.**
+SpadeCGH is a simple hologram generator for work in spatial-mode demultiplexing (SPADE).
+Choose the modes for your calculation, set their width and carriers, and save a computer-generated hologram (CGH) as a grayscale image.
 
-[![pypi](https://img.shields.io/pypi/v/spadecgh)](https://pypi.org/project/spadecgh/)
-[![python](https://img.shields.io/badge/python-3%2B-blue)](https://www.python.org/downloads/)
-[![license](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
+The project is developed by the Quantum Metrology Laboratory at Hangzhou Dianzi University.
 
-## Installation
+You can use the app for individual holograms or write Python code to generate a series of them.
+Both support Hermite-Gaussian (HG) and Laguerre-Gaussian (LG) modes, plus superposition modes formed with addition and subtraction.
 
-Install locally with pip:
+*Other uses: these holograms may also be useful for mode generation, but results for that use are not guaranteed.*
 
-```bash
-pip install spadecgh
+## Choose where to start
+
+| What you want to do | Start here |
+| --- | --- |
+| Make a hologram without writing code | [App guide](app-guide.md) |
+| Generate images from a script or notebook | [Python guide](usage.md) |
+| Understand how a CGH measures spatial-mode occupancies | [Appendix: How it works](appendix.md) |
+
+## Try the app
+
+[Open the web app](https://hducgh.researchi.group/web-app/), or download the offline app from [GitHub Releases](https://github.com/huchaoning/spadecgh/releases).
+Keep the default settings and click **RUN** to make an HG(0, 0) hologram.
+Enter a file name and click **Save** to download a BMP file.
+
+The default image is 1920 × 1080 pixels.
+Before using it with your SLM (spatial light modulator), set the resolution and pixel size to match your device.
+The [app guide](app-guide.md) explains the controls and gives a complete example.
+
+## Try Python
+
+Install the package:
+
+```sh
+python -m pip install spadecgh
 ```
 
-Then import it in your Python code:
+This example makes an LG(1, 0) hologram:
 
 ```python
-import spadecgh
-```
+from spadecgh import CGH, LG
 
-
-## Quick start
-
-Here is a example to generate computer-generated hologram (CGH) for a Laguerre-Gaussian mode using the Arrizón algorithm:
-```python
-from spadecgh import *
-
-# Initialize CGH with beam characteristic width parameters
 cgh = CGH(sigma=100)
-
-# Add a target mode with spatial frequencies (nx, ny)
 cgh.add_modes(LG(l=1, p=0), nx_list=500, ny_list=0)
-
-# Calculate and display the hologram image
-cgh.cal(algorithm='arrizon')
-cgh.show()
+cgh.cal(algorithm="arrizon")
+cgh.save("lg_1_0.bmp")
 ```
 
+The file is saved in the current working folder.
+If it already exists, choose a new name or pass `override=True` to `save()`.
 
-## Web application
+Here, `sigma=100` sets the mode's width parameter in micrometers.
+`nx_list=500` sets the horizontal carrier; `ny_list=0` adds no vertical carrier.
+See [Appendix: How it works](appendix.md) for their exact meaning.
 
-A ready‑to‑use web version is also available, no installation required:
+## AI usage
 
-👉 [Open web app](https://hducgh.researchi.group/web-app)
-
+Documentation and the front-end code were written with the assistance of AI tools.
+The author has reviewed and revised the text and the code, checked the front-end behavior, and verified the example holograms generated with SpadeCGH.

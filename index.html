@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="css/extra.css" rel="stylesheet" />
     
       <script>
         // Current page data
@@ -42,17 +43,27 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Home</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a>
+    <li class="toctree-l2"><a class="reference internal" href="#choose-where-to-start">Choose where to start</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#quick-start">Quick start</a>
+    <li class="toctree-l2"><a class="reference internal" href="#try-the-app">Try the app</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#web-application">Web application</a>
+    <li class="toctree-l2"><a class="reference internal" href="#try-python">Try Python</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ai-usage">AI usage</a>
     </li>
     </ul>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="usage/">Usage</a>
+                <li class="toctree-l1"><a class="reference internal" href="app-guide/">App guide</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="usage/">Python guide</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="appendix/">Appendix: How it works</a>
                 </li>
               </ul>
       </div>
@@ -79,40 +90,68 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="documentation-of-spadecgh-quantumhdu">Documentation of SpadeCGH [Quantum@HDU]</h1>
-<p><strong>Computer-generated hologram toolkit by Quantum Metrology Laboratory, Hangzhou Dianzi University.</strong></p>
-<p><a href="https://pypi.org/project/spadecgh/"><img alt="pypi" src="https://img.shields.io/pypi/v/spadecgh" /></a>
-<a href="https://www.python.org/downloads/"><img alt="python" src="https://img.shields.io/badge/python-3%2B-blue" /></a>
-<a href="https://opensource.org/licenses/BSD-3-Clause"><img alt="license" src="https://img.shields.io/badge/license-BSD--3--Clause-blue.svg" /></a></p>
-<h2 id="installation">Installation</h2>
-<p>Install locally with pip:</p>
-<pre><code class="language-bash">pip install spadecgh
+                <h1 id="spadecgh">SpadeCGH</h1>
+<p>SpadeCGH is a simple hologram generator for work in spatial-mode demultiplexing (SPADE).
+Choose the modes for your calculation, set their width and carriers, and save a computer-generated hologram (CGH) as a grayscale image.</p>
+<p>The project is developed by the Quantum Metrology Laboratory at Hangzhou Dianzi University.</p>
+<p>You can use the app for individual holograms or write Python code to generate a series of them.
+Both support Hermite-Gaussian (HG) and Laguerre-Gaussian (LG) modes, plus superposition modes formed with addition and subtraction.</p>
+<p><em>Other uses: these holograms may also be useful for mode generation, but results for that use are not guaranteed.</em></p>
+<h2 id="choose-where-to-start">Choose where to start</h2>
+<table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make a hologram without writing code</td>
+<td><a href="app-guide/">App guide</a></td>
+</tr>
+<tr>
+<td>Generate images from a script or notebook</td>
+<td><a href="usage/">Python guide</a></td>
+</tr>
+<tr>
+<td>Understand how a CGH measures spatial-mode occupancies</td>
+<td><a href="appendix/">Appendix: How it works</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="try-the-app">Try the app</h2>
+<p><a href="https://hducgh.researchi.group/web-app/">Open the web app</a>, or download the offline app from <a href="https://github.com/huchaoning/spadecgh/releases">GitHub Releases</a>.
+Keep the default settings and click <strong>RUN</strong> to make an HG(0, 0) hologram.
+Enter a file name and click <strong>Save</strong> to download a BMP file.</p>
+<p>The default image is 1920 × 1080 pixels.
+Before using it with your SLM (spatial light modulator), set the resolution and pixel size to match your device.
+The <a href="app-guide/">app guide</a> explains the controls and gives a complete example.</p>
+<h2 id="try-python">Try Python</h2>
+<p>Install the package:</p>
+<pre><code class="language-sh">python -m pip install spadecgh
 </code></pre>
-<p>Then import it in your Python code:</p>
-<pre><code class="language-python">import spadecgh
-</code></pre>
-<h2 id="quick-start">Quick start</h2>
-<p>Here is a example to generate computer-generated hologram (CGH) for a Laguerre-Gaussian mode using the Arrizón algorithm:</p>
-<pre><code class="language-python">from spadecgh import *
+<p>This example makes an LG(1, 0) hologram:</p>
+<pre><code class="language-python">from spadecgh import CGH, LG
 
-# Initialize CGH with beam characteristic width parameters
 cgh = CGH(sigma=100)
-
-# Add a target mode with spatial frequencies (nx, ny)
 cgh.add_modes(LG(l=1, p=0), nx_list=500, ny_list=0)
-
-# Calculate and display the hologram image
-cgh.cal(algorithm='arrizon')
-cgh.show()
+cgh.cal(algorithm=&quot;arrizon&quot;)
+cgh.save(&quot;lg_1_0.bmp&quot;)
 </code></pre>
-<h2 id="web-application">Web application</h2>
-<p>A ready‑to‑use web version is also available, no installation required:</p>
-<p>👉 <a href="https://hducgh.researchi.group/web-app">Open web app</a></p>
+<p>The file is saved in the current working folder.
+If it already exists, choose a new name or pass <code>override=True</code> to <code>save()</code>.</p>
+<p>Here, <code>sigma=100</code> sets the mode's width parameter in micrometers.
+<code>nx_list=500</code> sets the horizontal carrier; <code>ny_list=0</code> adds no vertical carrier.
+See <a href="appendix/">Appendix: How it works</a> for their exact meaning.</p>
+<h2 id="ai-usage">AI usage</h2>
+<p>Documentation and the front-end code were written with the assistance of AI tools.
+The author has reviewed and revised the text and the code, checked the front-end behavior, and verified the example holograms generated with SpadeCGH.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="usage/" class="btn btn-neutral float-right" title="Usage">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="app-guide/" class="btn btn-neutral float-right" title="App guide">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -141,7 +180,7 @@ cgh.show()
     
     
     
-      <span><a href="usage/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="app-guide/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
@@ -163,5 +202,5 @@ cgh.show()
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-07-14 06:23:41.697439+00:00
+Build Date UTC : 2026-12-01 15:13:48.543434+00:00
 -->

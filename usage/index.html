@@ -5,14 +5,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hducgh.researchi.group/usage/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Usage - Documentation of SpadeCGH [Quantum@HDU]</title>
+    <title>Python guide - Documentation of SpadeCGH [Quantum@HDU]</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/extra.css" rel="stylesheet" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Usage";
+        var mkdocs_page_name = "Python guide";
         var mkdocs_page_input_path = "usage.md";
         var mkdocs_page_url = "/usage/";
       </script>
@@ -43,16 +44,36 @@
                 <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
                 </li>
               </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../app-guide/">App guide</a>
+                </li>
+              </ul>
               <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Usage</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Python guide</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#mode-superposition-plus-and-minus-mode">Mode superposition (Plus-and-Minus mode)</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a>
+    <li class="toctree-l2"><a class="reference internal" href="#install">Install</a>
     </li>
-        </ul>
+    <li class="toctree-l2"><a class="reference internal" href="#make-a-hologram">Make a hologram</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#read-the-result">Read the result</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#save-the-result">Save the result</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#set-up-your-slm">Set up your SLM</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#modes-and-shifts">Modes and shifts</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#add-several-modes">Add several modes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#superposition-modes-pm">Superposition modes (PM)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#use-the-c-backend">Use the C++ backend</a>
     </li>
     </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../appendix/">Appendix: How it works</a>
                 </li>
               </ul>
       </div>
@@ -69,7 +90,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Usage</li>
+      <li class="breadcrumb-item active">Python guide</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/huchaoning/spadecgh/edit/main/docs/usage.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
@@ -79,48 +100,99 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="usage">Usage</h1>
-<p>This guide covers the key features of the SpadeCGH toolkit, showcasing how to combine optical modes, accelerate computations, and use different execution backends.</p>
-<h2 id="mode-superposition-plus-and-minus-mode">Mode superposition (Plus-and-Minus mode)</h2>
-<p>One of the key features of SpadeCGH is the ability to combine multiple modes using standard mathematical operators (<code>+</code>, <code>-</code>).
-The toolkit will automatically flattens the mode tree and normalizes the resulting wave function.</p>
-<p>Here is how you can generate a superposition mode, we call Plus-and-Minus (PM) mode, of two Hermite-Gaussian (HG) modes :</p>
-<pre><code class="language-python">from spadecgh import *
+                <h1 id="python-guide">Python guide</h1>
+<p>Use the Python package to generate holograms in a script or notebook.
+The examples use the default Arrizón encoding.</p>
+<h2 id="install">Install</h2>
+<pre><code class="language-sh">python -m pip install spadecgh
+</code></pre>
+<h2 id="make-a-hologram">Make a hologram</h2>
+<p>This makes an HG(1, 0) hologram on the default 1920 × 1080 grid, with 8 μm pixels, sigma = 100 μm, and carrier (500, 0).</p>
+<pre><code class="language-python">from spadecgh import CGH, HG
 
 cgh = CGH(sigma=100)
+cgh.add_modes(HG(1, 0), nx_list=500, ny_list=0)
+cgh.cal(algorithm=&quot;arrizon&quot;)
+cgh.show()
+</code></pre>
+<p><code>CGH</code> holds the settings and mode list.
+<code>cal()</code> calculates the hologram and stores it.
+<code>show()</code> opens the calculated image in the system viewer.</p>
+<p>Here is a 192 × 192 pixel center crop of the result.</p>
+<p><img alt="Center crop of the HG(1, 0) hologram." src="../img/examples/hg-1-0-detail.webp" /></p>
+<h2 id="read-the-result">Read the result</h2>
+<pre><code class="language-python">pixels = cgh.result()
+print(pixels.shape)  # (1080, 1920)
+print(pixels.dtype)  # uint8
+</code></pre>
+<p><code>result()</code> returns the stored array.
+Call <code>cal()</code> again after changing modes or settings.</p>
+<h2 id="save-the-result">Save the result</h2>
+<p><code>show()</code> opens the image without writing a file.
+To write an image, use <code>save()</code>:</p>
+<pre><code class="language-python">cgh.save(&quot;hg_1_0.bmp&quot;)
+</code></pre>
+<p>If the file already exists, choose a new name or pass <code>override=True</code>.
+<code>show()</code> needs a desktop image viewer; use <code>save()</code> on a headless machine.</p>
+<h2 id="set-up-your-slm">Set up your SLM</h2>
+<p>Define an <code>SLM</code> subclass with the device pixel size and resolution, and pass the class to <code>CGH</code>:</p>
+<pre><code class="language-python">from spadecgh import CGH, LG, SLM
 
-# Using '+' operator like a mathematical formula
-pm_mode = HG(0, 0) + HG(1, 0)
+class MySLM(SLM):
+    pixel_size = 10
+    resolution = (1024, 768)
 
-# Add the PM mode to the CGH instance
-cgh.add_modes(pm_mode, nx_list=500, ny_list=0)
-
+cgh = CGH(sigma=100, slm_cls=MySLM)
+cgh.add_modes(LG(1, 0), nx_list=500, ny_list=0)
 cgh.cal()
 cgh.show()
 </code></pre>
-<h3 id="examples">Examples</h3>
-<p>Suppose that you want to decompose the optical field into two HG modes, you can add multiple modes into <code>CGH</code> instance:</p>
-<pre><code class="language-python">from spadecgh import *
-
-cgh = CGH(sigma=100)
-
-# Add HG mode twice
+<p>These values are examples; use your device's specifications.
+Use a positive pixel size and positive whole numbers for the resolution.
+The grid is built when the class is defined; define a new class to change it.</p>
+<p>Here is a center crop of the LG(1, 0) hologram.</p>
+<p><img alt="Center crop of the LG(1, 0) hologram." src="../img/examples/lg-1-0-detail.webp" /></p>
+<h2 id="modes-and-shifts">Modes and shifts</h2>
+<p><code>HG(n, m, x_shift=0, y_shift=0)</code> and <code>LG(l, p, x_shift=0, y_shift=0)</code>.
+HG indices and the LG radial index are nonnegative integers.
+The LG azimuthal index can be negative.
+Shifts are in micrometers; a positive X shift moves the mode left, and a positive Y shift moves it down.</p>
+<h2 id="add-several-modes">Add several modes</h2>
+<p>Each <code>add_modes()</code> call appends to the mode list.
+Give each mode its own carrier:</p>
+<pre><code class="language-python">cgh = CGH(sigma=100)
 cgh.add_modes(HG(0, 0), nx_list=500, ny_list=50)
 cgh.add_modes(HG(0, 1), nx_list=500, ny_list=-50)
-</code></pre>
-<p>Or you can call <code>add_modes</code> one time:</p>
-<pre><code class="language-python">cgh.add_modes([HG(0, 0), HG(0, 1)], nx_list=[500, 500], ny_list=[50, -50])
-</code></pre>
-<p>After that, call</p>
-<pre><code class="language-python">cgh.cal()
+cgh.cal()
 cgh.show()
 </code></pre>
-<hr />
+<p>All three lists must have the same length when they are passed in one call.</p>
+<h2 id="superposition-modes-pm">Superposition modes (PM)</h2>
+<p>Use <code>+</code> and <code>-</code> to combine modes under one carrier:</p>
+<pre><code class="language-python">cgh = CGH(sigma=100)
+cgh.add_modes(HG(0, 0) - HG(1, 0), nx_list=500, ny_list=0)
+cgh.cal()
+cgh.show()
+</code></pre>
+<p>The field is <code>(HG(0, 0) - HG(1, 0)) / sqrt(2)</code>.</p>
+<p>Here is a center crop of the result.</p>
+<p><img alt="Center crop of the HG(0, 0) minus HG(1, 0) hologram." src="../img/examples/pm-minus-detail.webp" /></p>
+<h2 id="use-the-c-backend">Use the C++ backend</h2>
+<p>Python is the default backend.
+The PyPI package includes a precompiled C++ library for Linux, macOS, and Windows, so no extra build step is needed.
+To use the native library:</p>
+<pre><code class="language-python">cgh.cal(backend=&quot;cpp&quot;, algorithm=&quot;arrizon&quot;)
+</code></pre>
+<p>If you see <code>C++ engine is not available</code>, use <code>backend="python"</code> instead, or reinstall the package from PyPI:</p>
+<pre><code class="language-sh">python -m pip install --force-reinstall spadecgh
+</code></pre>
+<p>If the problem persists after reinstalling, please open an issue in <a href="https://github.com/huchaoning/spadecgh/issues">GitHub Issues</a> and include your operating system and installation details.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../app-guide/" class="btn btn-neutral float-left" title="App guide"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../appendix/" class="btn btn-neutral float-right" title="Appendix: How it works">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -148,8 +220,10 @@ cgh.show()
         </span>
     
     
-      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../app-guide/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
+    
+      <span><a href="../appendix/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hducgh.researchi.group/app-guide/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>App guide - Documentation of SpadeCGH [Quantum@HDU]</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "App guide";
+        var mkdocs_page_input_path = "app-guide.md";
+        var mkdocs_page_url = "/app-guide/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Documentation of SpadeCGH [Quantum@HDU]
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">App guide</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#make-a-hologram">Make a hologram</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#match-the-grid-to-your-slm">Match the grid to your SLM</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#edit-a-mode">Edit a mode</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#superposition-mode">Superposition mode</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#preview-controls">Preview controls</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#calculate-and-save">Calculate and save</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../usage/">Python guide</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../appendix/">Appendix: How it works</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Documentation of SpadeCGH [Quantum@HDU]</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">App guide</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/huchaoning/spadecgh/edit/main/docs/app-guide.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="app-guide">App guide</h1>
+<p>Use the app to prepare a hologram for SPADE without writing code.
+Set the grid, choose a mode, calculate, and save a BMP image.
+The web and offline versions have the same controls.</p>
+<p><a href="https://hducgh.researchi.group/web-app/">Open the web app</a>, or download the offline app from <a href="https://github.com/huchaoning/spadecgh/releases">GitHub Releases</a>.</p>
+<p>The demos pause after each step; a small ripple marks each click.</p>
+<h2 id="make-a-hologram">Make a hologram</h2>
+<p>This example makes an LG(1, 0) hologram on a 640 × 480 grid.
+The default grid is 1920 × 1080; the smaller grid makes the pattern easier to see.
+Use your SLM settings for an experiment.</p>
+<p><img alt="Continuous demo: set the grid, choose LG, enter its indices, calculate, name the file, and click Save." src="../img/web-app/first-hologram.webp" /></p>
+<ol>
+<li>In <strong>Global settings</strong>, set <strong>Characteristic width</strong> to 100, <strong>Resolution X</strong> to 640, <strong>Resolution Y</strong> to 480, and <strong>Pixel size</strong> to 8.
+   Keep <strong>Arrizón</strong> as the algorithm.
+   Enter <code>lg_1_0</code> in <strong>Save file name</strong>.</li>
+<li>In <strong>Target modes</strong>, click <strong>LG</strong>.
+   Set <strong>Azimuthal index L</strong> to 1 and <strong>Radial index P</strong> to 0.</li>
+<li>Set <strong>Carrier X</strong> to 80, <strong>Carrier Y</strong> to 0, and both shifts to 0.</li>
+<li>Click <strong>RUN</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>The preview shows the encoded hologram, not the intensity of an optical beam.
+<a href="../appendix/">Appendix: How it works</a> explains the calculation.</p>
+<h2 id="match-the-grid-to-your-slm">Match the grid to your SLM</h2>
+<p>Before using a hologram with an SLM, set the resolution and pixel size to the device values.
+Resolution X is the number of columns; Resolution Y is the number of rows.
+Pixel size and characteristic width are in micrometers (μm).</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Characteristic width</td>
+<td>Mode width parameter, sigma; the code uses <code>w0 = 2 × sigma</code></td>
+<td>100 μm</td>
+</tr>
+<tr>
+<td>Resolution X</td>
+<td>Image width in pixels</td>
+<td>1920</td>
+</tr>
+<tr>
+<td>Resolution Y</td>
+<td>Image height in pixels</td>
+<td>1080</td>
+</tr>
+<tr>
+<td>Pixel size</td>
+<td>Spacing between samples in the grid</td>
+<td>8 μm</td>
+</tr>
+</tbody>
+</table>
+<p>Use positive whole numbers for the resolution and positive values for pixel size and sigma.
+Sigma, shifts, and pixel size can include decimal values.</p>
+<h2 id="edit-a-mode">Edit a mode</h2>
+<p>Each main mode has a card.
+Click <strong>Add</strong> to create another card, then choose <strong>HG</strong>, <strong>LG</strong>, or <strong>PM</strong>.</p>
+<p>For HG, enter horizontal index N and vertical index M.
+Both are integers, zero or greater.
+For LG, enter azimuthal index L and radial index P.
+L can be negative; P must be zero or greater.</p>
+<p>Set <strong>Carrier X</strong> and <strong>Carrier Y</strong> for each main mode.
+A carrier is the number of phase cycles across the grid in that direction.
+The values can be positive, zero, or negative.</p>
+<p><strong>Shift X</strong> and <strong>Shift Y</strong> move the mode field, in μm.
+A positive X shift moves the mode left; a positive Y shift moves it down.</p>
+<p>Click a card header to fold or unfold its controls.
+<strong>Delete</strong> removes the card.</p>
+<h2 id="superposition-mode">Superposition mode</h2>
+<p>A PM mode adds or subtracts member fields under one shared carrier.
+Choose <strong>PM</strong> on a main card, then add members under <strong>Plus modes (+)</strong> and <strong>Minus modes (-)</strong>.
+Choosing PM clears both groups, so add the members after selecting PM.</p>
+<p><img alt="Continuous demo: choose PM, add a plus and a minus HG member, and run." src="../img/web-app/superposition-mode.webp" /></p>
+<p>The minus group is subtracted from the plus group.
+The result is divided by the square root of the member count.
+Set the main card's carrier, then click <strong>RUN</strong>.</p>
+<h2 id="preview-controls">Preview controls</h2>
+<p>Scroll to zoom, drag to move, and double-click to reset the view.
+These controls affect only the preview; the saved image keeps its full size.</p>
+<p><img alt="Preview demo: scroll to zoom, drag the image, and double-click to reset." src="../img/web-app/preview-controls.webp" /></p>
+<h2 id="calculate-and-save">Calculate and save</h2>
+<p>Click <strong>RUN</strong>, or press Enter while working in the sidebar, to calculate with the current settings.
+Finish typing all numbers first.</p>
+<p><strong>Save</strong> uses the most recently calculated pixels.
+It does not recalculate from the current settings.
+Click <strong>RUN</strong> after changing a mode or a setting.
+After changing the resolution, run again before saving so the image size matches.</p>
+<p>Enter the file name without <code>.bmp</code>; the app adds the extension.
+A blank name uses <code>untitled.bmp</code>.
+Saving before the first calculation has no effect.</p>
+<p>The app remembers settings on the same browser or installation, not the calculated image.
+Click <strong>RUN</strong> after reopening the app.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../usage/" class="btn btn-neutral float-right" title="Python guide">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Quantum Metrology Laboratory, Hangzhou Dianzi University <a href='http://hduq.researchi.group'>[Quantum@HDU]</a>.</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/huchaoning/spadecgh" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../usage/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../mathjax-config.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

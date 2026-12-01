@@ -1,4 +1,7 @@
 window.MathJax = {
     loader: { load: ['[tex]/physics', '[tex]/ams'] },
-    tex: { packages: { '[+]': ['physics', 'ams'] } }
+    tex: {
+        tags: 'all',
+        packages: { '[+]': ['physics', 'ams'] }
+    }
 };
